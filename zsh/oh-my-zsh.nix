@@ -31,7 +31,6 @@ let
 
 in {
   packages = with pkgs; [
-    zsh
     oh-my-zsh
   ];
   shellHook = ''

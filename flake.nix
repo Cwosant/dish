@@ -12,7 +12,7 @@
     pastry = {
       url = "github:Cwosant/pastry";
       inputs.nixpkgs.follows = "nixpkgs";
-    }
+    };
     # just command runner
     just = {
       url = "github:casey/just";
@@ -21,10 +21,9 @@
 
     # rust support
     fenix = {
-          url = "github:nix-community/fenix";
-          inputs.nixpkgs.follows = "nixpkgs";
-        };
-
+      url = "github:nix-community/fenix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   # add our cache as substituters
@@ -40,22 +39,20 @@
     pastry.lib.mkFlake inputs (
       { self, ... }:
       {
-        imports = [
-        ]
-        ++ (with pastry.flakeModules; [
+        imports =  with pastry.flakeModules; [
+          fmt
           packages
           flake
           cache
-        ]);
+          ./lib
+          ./languages
+        ];
 
-        pastry = {
-            # TODO
-            packages = {
-              paths = [];
-            specialArgs = _ : {
-              inherit self inputs;
-            };
-
+        pastry.packages = {
+          paths = [ ./dev/dish-rust.nix ];
+          specialArgs = _: {
+            inherit self inputs;
+          };
         };
       }
     );
