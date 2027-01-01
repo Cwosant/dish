@@ -35,25 +35,18 @@
   };
 
   outputs =
-    inputs@{ pastry, ... }:
-    pastry.lib.mkFlake inputs (
-      { self, ... }:
-      {
-        imports =  with pastry.flakeModules; [
-          fmt
-          packages
-          flake
-          cache
-          ./lib
-          ./languages
-        ];
-
-        pastry.packages = {
-          paths = [ ./dev/dish-rust.nix ];
-          specialArgs = _: {
-            inherit self inputs;
+    inputs@{ pastry, self, ... }:
+    pastry.lib.mkFlake  {
+      inherit inputs;
+      modules = [
+        {
+          pastry.packages = {
+            paths = [ ./dev/dish-rust.nix ];
+            specialArgs = _: {
+              inherit self inputs;
+            };
           };
-        };
-      }
-    );
+        }
+      ];
+    };
 }

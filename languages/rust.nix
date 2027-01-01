@@ -14,7 +14,7 @@
             ];
   in
   {
-    packages.dish-rust = self'.lib.mkDishShell {
+    packages.dish-rust = self'._lib.mkDishShell {
       name = "dish-rust";
       shell = self'.packages.zsh-shell;
       runtimeInputs = unstable;
