@@ -1,7 +1,7 @@
 # devshell for rust
 {self, inputs, ... } :
 {
-  perSystem = {pkgs, system, self', ...} :
+  perSystem = {pkgs, system, self', config', ...} :
   let
     # stable rust :
     stable = with pkgs; [
@@ -14,10 +14,10 @@
             ];
   in
   {
-    packages.dish-rust = self'._lib.mkDishShell {
+    packages.dish-rust = config'.dish.shell._pkg {
       name = "dish-rust";
-      shell = self'.packages.zsh-shell;
-      runtimeInputs = unstable;
+      icon = "\\uE7A8";
+      packages = unstable;
     };
   };
 }

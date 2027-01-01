@@ -39,9 +39,10 @@
     pastry.lib.mkFlake  {
       inherit inputs;
       modules = [
+        ./shell
         {
           pastry.packages = {
-            paths = [ ./dev/dish-rust.nix ];
+            paths = [ ./languages/rust.nix ];
             specialArgs = _: {
               inherit self inputs;
             };
