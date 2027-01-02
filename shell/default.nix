@@ -1,5 +1,8 @@
 # build a zsh shell
 {self, inputs, ... } :
+let
+  inherit (inputs.nixpkgs) lib;
+in
 {
   options = {
     # global options
@@ -30,7 +33,7 @@
           };
         };
         _pkg = mkOption {
-          description = "the shell package to use"
+          description = "the shell package to use";
           type = with types; nullOr package;
           default = null;
           };

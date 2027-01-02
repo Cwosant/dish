@@ -10,7 +10,7 @@
       id = "nixpkgs";
     };
     pastry = {
-      url = "github:Cwosant/pastry";
+      url = "github:Cwosant/pastry/dev";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # just command runner
@@ -35,19 +35,13 @@
   };
 
   outputs =
-    inputs@{ pastry, self, ... }:
-    pastry.lib.mkFlake  {
+    inputs@{ pastry, ... }:
+    pastry.lib.mkFlake {
       inherit inputs;
       modules = [
         ./shell
-        {
-          pastry.packages = {
-            paths = [ ./languages/rust.nix ];
-            specialArgs = _: {
-              inherit self inputs;
-            };
-          };
-        }
+        ./languages
+        ./output
       ];
     };
 }
